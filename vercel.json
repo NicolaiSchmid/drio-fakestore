@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/products", "destination": "/api/products" },
+    { "source": "/products/:id", "destination": "/api/products?id=:id" },
+    {
+      "source": "/products/category/:category",
+      "destination": "/api/products?category=:category"
+    },
+    {
+      "source": "/products/categories",
+      "destination": "/api/products?categories=1"
+    },
+    { "source": "/carts", "destination": "/api/carts" },
+    { "source": "/carts/:id", "destination": "/api/carts?id=:id" },
+    { "source": "/users", "destination": "/api/users" },
+    { "source": "/users/:id", "destination": "/api/users?id=:id" },
+    { "source": "/auth/login", "destination": "/api/auth/login" }
+  ]
+}
