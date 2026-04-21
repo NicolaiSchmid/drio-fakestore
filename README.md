@@ -10,6 +10,8 @@ blocked by upstream bot protection.
 
 - `GET /products`
 - `GET /products?limit=10`
+- `GET /products/search?q=shirt`
+- `GET /products/search?q=shirt&category=men's clothing&limit=3`
 - `GET /products/:id`
 - `GET /products/categories`
 - `GET /products/category/:category`
@@ -50,3 +52,17 @@ pnpm dev
 Deploy as a normal Vercel project. `vercel.json` rewrites keep FakeStore-style
 paths (for example `/products/1`) while routing internally to serverless API
 files.
+
+## Search behavior
+
+`GET /products/search` performs a basic case-insensitive substring search across:
+
+- product title
+- product description
+- product category
+
+Supported query params:
+
+- `q` or `query`
+- optional `category`
+- optional `limit`

@@ -1,6 +1,50 @@
 import { categories, products } from "./_lib/data.js";
 import { handleOptions, sendJson } from "./_lib/http.js";
 
+function normalizeSearchText(value) {
+  return value.trim().toLowerCase();
+}
+
+function applyCategoryFilter(items, category) {
+  if (!category) {
+    return items;
+  }
+
+  const normalizedCategory = normalizeSearchText(category);
+  return items.filter(
+    (item) => normalizeSearchText(item.category) === normalizedCategory,
+  );
+}
+
+function applySearchFilter(items, query) {
+  if (!query) {
+    return items;
+  }
+
+  const normalizedQuery = normalizeSearchText(query);
+  return items.filter((item) => {
+    const haystack = [
+      item.title,
+      item.description,
+      item.category,
+    ].join(" ").toLowerCase();
+    return haystack.includes(normalizedQuery);
+  });
+}
+
+function applyLimit(items, limitValue) {
+  if (!limitValue) {
+    return items;
+  }
+
+  const limit = Number(limitValue);
+  if (Number.isNaN(limit) || limit <= 0) {
+    return items;
+  }
+
+  return items.slice(0, limit);
+}
+
 export default function handler(req, res) {
   if (handleOptions(req, res)) return;
   if (req.method !== "GET") return sendJson(res, 405, { error: "Method not allowed" });
@@ -16,16 +60,20 @@ export default function handler(req, res) {
     return sendJson(res, 200, product);
   }
 
-  let result = products;
-  if (req.query.category) {
-    result = result.filter((item) => item.category === req.query.category);
+  const searchQuery =
+    typeof req.query.q === "string"
+      ? req.query.q
+      : typeof req.query.query === "string"
+        ? req.query.query
+        : "";
+
+  let result = applyCategoryFilter(products, req.query.category);
+
+  if (req.query.search || searchQuery) {
+    result = applySearchFilter(result, searchQuery);
   }
-  if (req.query.limit) {
-    const limit = Number(req.query.limit);
-    if (!Number.isNaN(limit) && limit > 0) {
-      result = result.slice(0, limit);
-    }
-  }
+
+  result = applyLimit(result, req.query.limit);
 
   return sendJson(res, 200, result);
 }
