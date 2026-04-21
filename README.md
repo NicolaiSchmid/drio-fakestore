@@ -17,6 +17,8 @@ blocked by upstream bot protection.
 - `GET /products/category/:category`
 - `GET /carts`
 - `GET /carts/:id`
+- `GET /carts/:id/summary`
+- `GET /orders/:id/tracking`
 - `GET /users`
 - `GET /users/:id`
 - `POST /auth/login`
@@ -66,3 +68,20 @@ Supported query params:
 - `q` or `query`
 - optional `category`
 - optional `limit`
+
+## Post-purchase endpoints
+
+`GET /carts/:id/summary` returns a widget-ready cart payload with:
+
+- `items` enriched with product title, image, price, and quantity
+- `subtotal`
+- `tax`
+- `shipping`
+- `total`
+
+`GET /orders/:id/tracking` returns a widget-ready tracking payload with:
+
+- `orderId`
+- `carrier`
+- `tracking`
+- `steps` for a delivery timeline

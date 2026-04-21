@@ -17,6 +17,14 @@
     },
     { "source": "/carts", "destination": "/api/carts" },
     { "source": "/carts/:id", "destination": "/api/carts?id=:id" },
+    {
+      "source": "/carts/:id/summary",
+      "destination": "/api/carts?id=:id&summary=1"
+    },
+    {
+      "source": "/orders/:id/tracking",
+      "destination": "/api/orders?id=:id&tracking=1"
+    },
     { "source": "/users", "destination": "/api/users" },
     { "source": "/users/:id", "destination": "/api/users?id=:id" },
     { "source": "/auth/login", "destination": "/api/auth/login" }
